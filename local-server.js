@@ -1,11 +1,9 @@
 const http = require("http");
 const fs = require("fs");
-const os = require("os");
 const path = require("path");
 const apiHandler = require("./api/index");
 
 const ROOT_DIR = __dirname;
-const HOST = "0.0.0.0";
 const PORT = Number(process.env.PORT) || 3000;
 
 const MIME_TYPES = {
@@ -114,7 +112,7 @@ const server = http.createServer((req, res) => {
     relNormalized.startsWith("api/") ||
     relNormalized === "node_modules" ||
     relNormalized.startsWith("node_modules/") ||
-    relNormalized === "server.js" ||
+    relNormalized === "local-server.js" ||
     relNormalized === "package.json" ||
     relNormalized === "package-lock.json" ||
     relNormalized === "vercel.json" ||
@@ -128,19 +126,6 @@ const server = http.createServer((req, res) => {
   sendFile(req, res, fullPath);
 });
 
-function getLanUrls(port) {
-  const urls = [];
-  const nets = os.networkInterfaces();
-  for (const entries of Object.values(nets)) {
-    for (const net of entries || []) {
-      if (net.family === "IPv4" && !net.internal && !net.address.startsWith("169.254.")) {
-        urls.push(`http://${net.address}:${port}`);
-      }
-    }
-  }
-  return urls;
-}
-
 function start(port) {
   server.once("error", (err) => {
     if (err.code === "EADDRINUSE" && port !== 0) {
@@ -150,12 +135,9 @@ function start(port) {
     throw err;
   });
 
-  server.listen(port, HOST, () => {
+  server.listen(port, "0.0.0.0", () => {
     const actualPort = server.address().port;
-    console.log(`Server berjalan di http://localhost:${actualPort} (listen ${HOST}:${actualPort})`);
-    for (const lanUrl of getLanUrls(actualPort)) {
-      console.log(`Akses jaringan lokal (HP/Wi-Fi): ${lanUrl}`);
-    }
+    console.log(`Server berjalan di http://localhost:${actualPort}`);
   });
 }
 
