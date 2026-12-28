@@ -56,7 +56,7 @@ const AUDIO_MIME_EXT = {
 };
 
 function getStorageMode() {
-  if (process.env.BLOB_READ_WRITE_TOKEN) return "vercel-blob";
+  if (process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN) return "vercel-blob";
   if (process.env.VERCEL) return "vercel-readonly";
   return "local";
 }
@@ -139,7 +139,8 @@ async function writeSiteConfig(nextConfig) {
       access: "public",
       contentType: "application/json",
       addRandomSuffix: false,
-      allowOverwrite: true
+      allowOverwrite: true,
+      cacheControlMaxAge: 60
     });
     return normalized;
   }
