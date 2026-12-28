@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk Jane</title>
+<meta name="description" content="Satu halaman personal untuk Jane dari Benta.">
+<meta property="og:title" content="Untuk Jane">
+<meta property="og:description" content="Satu halaman kecil untuk kamu.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9edf5;--ink:#1d2742;--soft:#566085;--frame:#d3daea;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#171d30;--ink:#eef0f7;--soft:#a7b0d0;--frame:#252d47}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#171d30;--ink:#eef0f7;--soft:#a7b0d0;--frame:#252d47}
+:root[data-theme="light"]{color-scheme:light;--bg:#e9edf5;--ink:#1d2742;--soft:#566085;--frame:#d3daea}
+*{box-sizing:inherit;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.75 Figtree,system-ui,sans-serif;transition:background .25s ease,color .25s ease;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+main{max-width:920px;margin:auto;padding:clamp(32px,7vw,80px) 22px 48px}
+h1{font:400 clamp(72px,21vw,190px)/.95 Fraunces,Georgia,serif;letter-spacing:-.03em}
+.sub{color:var(--soft);margin:14px 0 36px;max-width:34ch}
+.foto{position:relative;background:var(--frame);overflow:hidden;display:grid;place-items:center;color:var(--soft)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;color:transparent}
+.utama{aspect-ratio:4/5;border-radius:999px 999px 8px 8px;max-width:520px;margin:auto}
+.surat{max-width:30em;margin:56px auto;font:400 clamp(19px,2.6vw,23px)/1.7 Fraunces,Georgia,serif}
+.surat p+p{margin-top:1em}
+.dua{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;padding-bottom:4px}
+.dua::-webkit-scrollbar{display:none}
+.dua.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.dua .foto{flex:0 0 78%;aspect-ratio:3/4;border-radius:12px;scroll-snap-align:start;user-select:none}
+.dua .foto img{pointer-events:none}
+@media (min-width:640px){.dua .foto{flex:0 0 min(46%,380px)}}
+.galeri-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.galeri-dots{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.galeri-dot{width:7px;height:7px;border-radius:999px;border:0;background:var(--frame);cursor:pointer;padding:0;transition:width .25s ease,background .25s ease}
+.galeri-dot.active{width:20px;background:var(--soft)}
+.galeri-arrows{display:flex;gap:8px}
+.galeri-btn{width:34px;height:34px;border-radius:999px;border:1px solid var(--frame);background:transparent;color:var(--soft);font:500 18px/1 Figtree,system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;transition:color .2s ease,border-color .2s ease,opacity .2s ease}
+.galeri-btn:hover:not(:disabled){color:var(--ink);border-color:var(--soft)}
+.galeri-btn:disabled{opacity:.35;cursor:default}
+footer{margin-top:56px;text-align:right}
+footer b{display:block;font:500 40px/1.3 Fraunces,Georgia,serif}
+
+/* Preset 2: Senja Lembut — Tata letak default, palet dusty rose lembut */
+:root[data-style="dusk"]{--bg:#f4ebee;--ink:#341f27;--soft:#7e5c69;--frame:#e6d3da}
+@media (prefers-color-scheme:dark){:root[data-style="dusk"]:not([data-theme="light"]){--bg:#22161b;--ink:#f5eaee;--soft:#c2a3af;--frame:#332128}}
+:root[data-style="dusk"][data-theme="dark"]{--bg:#22161b;--ink:#f5eaee;--soft:#c2a3af;--frame:#332128}
+
+/* Preset 3: Kertas Hangat — Natural, krem editorial, galeri geser 4:3 */
+:root[data-style="warm"]{--bg:#f6f1e9;--ink:#2b211b;--soft:#7c6a5c;--frame:#e6ddd0}
+@media (prefers-color-scheme:dark){:root[data-style="warm"]:not([data-theme="light"]){--bg:#1f1916;--ink:#f2ebe1;--soft:#baa999;--frame:#2f2621}}
+:root[data-style="warm"][data-theme="dark"]{--bg:#1f1916;--ink:#f2ebe1;--soft:#baa999;--frame:#2f2621}
+:root[data-style="warm"] h1{font-family:"Cormorant Garamond",Fraunces,Georgia,serif;font-style:italic;font-weight:400}
+:root[data-style="warm"] .utama{border-radius:16px;box-shadow:0 18px 44px rgba(43,33,27,.10)}
+:root[data-style="warm"] .surat{font-family:"Cormorant Garamond",Fraunces,Georgia,serif;font-size:clamp(21px,2.8vw,25px);line-height:1.68}
+:root[data-style="warm"] .dua .foto{flex:0 0 82%;aspect-ratio:4/3;border-radius:12px;box-shadow:0 10px 26px rgba(43,33,27,.08)}
+@media (min-width:640px){:root[data-style="warm"] .dua .foto{flex:0 0 56%}}
+
+/* Preset 4: Pagi Teduh — Natural, hijau sage lembut, foto & galeri geser 1:1 */
+:root[data-style="sage"]{--bg:#e8efe9;--ink:#1c2b22;--soft:#546b5d;--frame:#d1ded4}
+@media (prefers-color-scheme:dark){:root[data-style="sage"]:not([data-theme="light"]){--bg:#141e18;--ink:#eaf2ec;--soft:#9eb5a6;--frame:#223027}}
+:root[data-style="sage"][data-theme="dark"]{--bg:#141e18;--ink:#eaf2ec;--soft:#9eb5a6;--frame:#223027}
+:root[data-style="sage"] .utama{aspect-ratio:1/1;border-radius:26px;max-width:480px}
+:root[data-style="sage"] .dua .foto{flex:0 0 64%;aspect-ratio:1/1;border-radius:18px}
+@media (min-width:640px){:root[data-style="sage"] .dua .foto{flex:0 0 calc((100% - 28px) / 3)}}
+
+/* Preset 5: Malam Bintang — Natural gelap tanpa kotak teks, nuansa malam elegan */
+:root[data-style="midnight"]{color-scheme:dark;--bg:#0f1524;--ink:#eef1fa;--soft:#95a4c8;--frame:#1c253d}
+:root[data-style="midnight"] .utama{aspect-ratio:4/5;border-radius:14px;max-width:500px;box-shadow:0 24px 60px rgba(0,0,0,.38)}
+:root[data-style="midnight"] .dua .foto{flex:0 0 76%;aspect-ratio:4/5;border-radius:12px;box-shadow:0 16px 38px rgba(0,0,0,.28)}
+@media (min-width:640px){:root[data-style="midnight"] .dua .foto{flex:0 0 min(46%,380px)}}
+</style>
+</head>
+<body>
+<audio id="bg-audio" preload="auto" playsinline></audio>
+<main>
+  <div class="hero-head">
+    <h1 id="page-title">Jane</h1>
+    <p class="sub" id="page-subtitle">Aku nggak pandai ngomong panjang, jadi aku bikin satu halaman ini buat kamu.</p>
+  </div>
+
+  <div class="foto utama" id="main-photo-frame">
+    <span>Foto utama Jane</span>
+    <img id="main-photo-img" src="assets/foto1.jpg" alt="Jane" onerror="this.remove()">
+  </div>
+
+  <section class="surat" id="letter-body">
+    <p>Makasih sudah ada.</p>
+    <p>Makasih buat obrolan yang kadang nggak penting tapi tetap aku tunggu, buat sabarmu waktu aku lagi nyebelin, dan buat hari biasa yang jadi terasa tenang karena ada kamu.</p>
+    <p>Mungkin aku nggak selalu pintar nunjukin perasaan lewat kata-kata. Tapi di balik semua hal kecil yang kita lewatin bareng, aku benar-benar sayang sama kamu—bukan cuma pas lagi senang, tapi juga pas hari lagi berat dan kita tetap milih buat jalan bareng.</p>
+    <p>Aku nggak janji selalu sempurna. Tapi aku mau terus jaga ini, terus belajar jadi lebih baik, dan aku senang usahanya buat kamu.</p>
+  </section>
+
+  <div class="galeri-wrap" id="gallery-wrap">
+    <div class="dua" id="gallery-grid" aria-label="Galeri foto">
+      <div class="foto"><span>Foto 2</span><img src="assets/foto2.jpg" alt="Jane" onerror="this.remove()"></div>
+      <div class="foto"><span>Foto 3</span><img src="assets/foto3.jpg" alt="Jane" onerror="this.remove()"></div>
+    </div>
+    <div class="galeri-nav" id="gallery-nav">
+      <div class="galeri-dots" id="gallery-dots" aria-hidden="true"></div>
+      <div class="galeri-arrows">
+        <button type="button" class="galeri-btn" id="gallery-prev" aria-label="Foto sebelumnya">&lsaquo;</button>
+        <button type="button" class="galeri-btn" id="gallery-next" aria-label="Foto berikutnya">&rsaquo;</button>
+      </div>
+    </div>
+  </div>
+
+  <footer><span id="sig-label">Dari aku,</span><b id="sig-name">Benta</b></footer>
+</main>
+
+<script>
+(() => {
+  const audio = document.getElementById("bg-audio");
+  const pageTitle = document.getElementById("page-title");
+  const pageSubtitle = document.getElementById("page-subtitle");
+  const mainFrame = document.getElementById("main-photo-frame");
+  const letterBody = document.getElementById("letter-body");
+  const galleryGrid = document.getElementById("gallery-grid");
+  const galleryNav = document.getElementById("gallery-nav");
+  const galleryDots = document.getElementById("gallery-dots");
+  const galleryPrev = document.getElementById("gallery-prev");
+  const galleryNext = document.getElementById("gallery-next");
+  const sigLabel = document.getElementById("sig-label");
+  const sigName = document.getElementById("sig-name");
+
+  let musicConfig = {
+    url: "assets/music.mp3",
+    enabled: true,
+    loop: false
+  };
+  let hasStarted = false;
+  let tryingPlay = false;
+
+  const INTERACTION_EVENTS = ["pointerdown", "touchstart", "click", "keydown", "scroll", "wheel"];
+
+  function applyTheme(theme, style) {
+    if (style && style !== "classic") {
+      document.documentElement.setAttribute("data-style", style);
+    } else {
+      document.documentElement.removeAttribute("data-style");
+    }
+
+    if (theme === "light" || theme === "dark") {
+      document.documentElement.setAttribute("data-theme", theme);
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+  }
+
+  function createPhotoImg(src, altText) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = altText;
+    img.addEventListener("error", () => img.remove());
+    return img;
+  }
+
+  function renderPage(cfg) {
+    applyTheme(cfg.theme, cfg.style);
+    requestAnimationFrame(updateGalleryState);
+
+    document.title = cfg.title ? `Untuk ${cfg.title}` : "Untuk Jane";
+    pageTitle.textContent = cfg.title || "Jane";
+    pageSubtitle.textContent = cfg.subtitle || "";
+
+    mainFrame.innerHTML = "";
+    const mainSpan = document.createElement("span");
+    mainSpan.textContent = `Foto utama ${cfg.title || "Jane"}`;
+    mainFrame.appendChild(mainSpan);
+    if (cfg.mainPhoto) {
+      mainFrame.appendChild(createPhotoImg(cfg.mainPhoto, cfg.title || "Jane"));
+    }
+
+    letterBody.innerHTML = "";
+    (cfg.paragraphs || []).forEach((text) => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      letterBody.appendChild(p);
+    });
+
+    galleryGrid.innerHTML = "";
+    (cfg.galleryPhotos || []).forEach((src, index) => {
+      const box = document.createElement("div");
+      box.className = "foto";
+      const label = document.createElement("span");
+      label.textContent = `Foto ${index + 2}`;
+      box.appendChild(label);
+      box.appendChild(createPhotoImg(src, `${cfg.title || "Jane"} ${index + 2}`));
+      galleryGrid.appendChild(box);
+    });
+    setupGalleryControls();
+
+    sigLabel.textContent = cfg.signatureLabel || "Dari aku,";
+    sigName.textContent = cfg.signatureName || "Benta";
+
+    setupMusic({
+      url: cfg.musicUrl || "",
+      enabled: cfg.musicEnabled !== false,
+      loop: Boolean(cfg.musicLoop)
+    });
+  }
+
+  function removeInteractionListeners() {
+    INTERACTION_EVENTS.forEach((evt) => {
+      window.removeEventListener(evt, handleFirstInteraction);
+    });
+  }
+
+  async function tryStartAudio() {
+    if (!musicConfig.enabled || !musicConfig.url || document.hidden || tryingPlay) return;
+    if (hasStarted && !audio.paused) return;
+
+    tryingPlay = true;
+    try {
+      await audio.play();
+      hasStarted = true;
+      removeInteractionListeners();
+    } catch {
+      // Browser menahan autoplay sebelum ada sentuhan/guliran pengguna
+    } finally {
+      tryingPlay = false;
+    }
+  }
+
+  function handleFirstInteraction() {
+    if (hasStarted) {
+      removeInteractionListeners();
+      return;
+    }
+    tryStartAudio();
+  }
+
+  function pauseAudioOnLeave() {
+    if (!audio.paused) {
+      audio.pause();
+    }
+  }
+
+  function setupMusic(nextMusic) {
+    musicConfig = nextMusic;
+    removeInteractionListeners();
+
+    if (!musicConfig.enabled || !musicConfig.url) {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      hasStarted = false;
+      return;
+    }
+
+    if (audio.getAttribute("src") !== musicConfig.url) {
+      audio.setAttribute("src", musicConfig.url);
+      hasStarted = false;
+    }
+    audio.loop = musicConfig.loop;
+
+    INTERACTION_EVENTS.forEach((evt) => {
+      window.addEventListener(evt, handleFirstInteraction, { passive: true });
+    });
+
+    tryStartAudio();
+  }
+
+  function setupGalleryControls() {
+    const slides = Array.from(galleryGrid.querySelectorAll(".foto"));
+    galleryDots.innerHTML = "";
+
+    if (slides.length <= 1) {
+      galleryNav.style.display = "none";
+      return;
+    }
+
+    galleryNav.style.display = "flex";
+    slides.forEach((slide, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "galeri-dot" + (index === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Lihat foto ${index + 1}`);
+      dot.addEventListener("click", () => {
+        galleryGrid.scrollTo({ left: slide.offsetLeft - galleryGrid.offsetLeft, behavior: "smooth" });
+      });
+      galleryDots.appendChild(dot);
+    });
+
+    updateGalleryState();
+  }
+
+  function getActiveSlideIndex() {
+    const slides = Array.from(galleryGrid.querySelectorAll(".foto"));
+    if (!slides.length) return 0;
+    const baseLeft = galleryGrid.offsetLeft;
+    const scrollPos = galleryGrid.scrollLeft;
+    let closestIndex = 0;
+    let minDiff = Infinity;
+    slides.forEach((slide, idx) => {
+      const diff = Math.abs((slide.offsetLeft - baseLeft) - scrollPos);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closestIndex = idx;
+      }
+    });
+    return closestIndex;
+  }
+
+  function updateGalleryState() {
+    const slides = Array.from(galleryGrid.querySelectorAll(".foto"));
+    const dots = Array.from(galleryDots.querySelectorAll(".galeri-dot"));
+    const activeIdx = getActiveSlideIndex();
+    dots.forEach((dot, idx) => dot.classList.toggle("active", idx === activeIdx));
+
+    const maxScroll = Math.max(0, galleryGrid.scrollWidth - galleryGrid.clientWidth - 2);
+    galleryPrev.disabled = galleryGrid.scrollLeft <= 2;
+    galleryNext.disabled = galleryGrid.scrollLeft >= maxScroll;
+  }
+
+  function stepGallery(direction) {
+    const slides = Array.from(galleryGrid.querySelectorAll(".foto"));
+    if (!slides.length) return;
+    const stepSize = slides[0].getBoundingClientRect().width + 14;
+    galleryGrid.scrollBy({ left: direction * stepSize, behavior: "smooth" });
+  }
+
+  galleryPrev.addEventListener("click", () => stepGallery(-1));
+  galleryNext.addEventListener("click", () => stepGallery(1));
+  galleryGrid.addEventListener("scroll", () => {
+    updateGalleryState();
+    handleFirstInteraction();
+  }, { passive: true });
+  window.addEventListener("resize", updateGalleryState);
+
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartScroll = 0;
+
+  galleryGrid.addEventListener("mousedown", (e) => {
+    isDragging = true;
+    dragStartX = e.pageX;
+    dragStartScroll = galleryGrid.scrollLeft;
+    galleryGrid.classList.add("dragging");
+  });
+  window.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    galleryGrid.scrollLeft = dragStartScroll - (e.pageX - dragStartX);
+  });
+  window.addEventListener("mouseup", () => {
+    if (!isDragging) return;
+    isDragging = false;
+    galleryGrid.classList.remove("dragging");
+  });
+
+  setupGalleryControls();
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      pauseAudioOnLeave();
+      return;
+    }
+    if (musicConfig.enabled && musicConfig.url && hasStarted && !audio.ended) {
+      audio.play().catch(() => {});
+    }
+  });
+
+  window.addEventListener("pagehide", pauseAudioOnLeave);
+  window.addEventListener("beforeunload", pauseAudioOnLeave);
+
+  async function init() {
+    setupMusic(musicConfig);
+
+    try {
+      const res = await fetch("/api/content", { cache: "no-store" });
+      if (res.ok) {
+        const cfg = await res.json();
+        renderPage(cfg);
+      }
+    } catch {
+      // Gunakan konten default statis jika API belum merespons
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

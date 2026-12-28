@@ -1,0 +1,23 @@
+{
+  "title": "Jane",
+  "subtitle": "Aku nggak pandai ngomong panjang, jadi aku bikin satu halaman ini buat kamu.",
+  "paragraphs": [
+    "Makasih sudah ada.",
+    "Makasih buat obrolan yang kadang nggak penting tapi tetap aku tunggu, buat sabarmu waktu aku lagi nyebelin, dan buat hari biasa yang jadi terasa tenang karena ada kamu.",
+    "Mungkin aku nggak selalu pintar nunjukin perasaan lewat kata-kata. Tapi di balik semua hal kecil yang kita lewatin bareng, aku benar-benar sayang sama kamu—bukan cuma pas lagi senang, tapi juga pas hari lagi berat dan kita tetap milih buat jalan bareng.",
+    "Aku nggak janji selalu sempurna. Tapi aku mau terus jaga ini, terus belajar jadi lebih baik, dan aku senang usahanya buat kamu."
+  ],
+  "signatureLabel": "Dari aku,",
+  "signatureName": "Benta",
+  "style": "warm",
+  "theme": "auto",
+  "mainPhoto": "assets/foto1.jpg",
+  "galleryPhotos": [
+    "assets/foto2.jpg",
+    "assets/foto3.jpg",
+    "uploads/foto-1798478644278-821b0938.png"
+  ],
+  "musicUrl": "assets/music.mp3",
+  "musicEnabled": true,
+  "musicLoop": false
+}
