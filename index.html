@@ -256,6 +256,8 @@ body:has(#gate:not(.open)){overflow:hidden}
     loop: true,
     background: true
   };
+  let hasStarted = false;
+  let tryingPlay = false;
   const gate = document.getElementById("gate");
   document.getElementById("gate-btn").addEventListener("click", () => {
     gate.classList.add("open");
