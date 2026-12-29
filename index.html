@@ -69,6 +69,17 @@ footer b{display:block;font:500 40px/1.3 Fraunces,Georgia,serif}
 :root[data-style="midnight"] .dua .foto{flex:0 0 76%;aspect-ratio:4/5;border-radius:12px;box-shadow:0 16px 38px rgba(0,0,0,.28)}
 @media (min-width:640px){:root[data-style="midnight"] .dua .foto{flex:0 0 min(46%,380px)}}
 </style>
+<!-- Data & tema dimuat dulu, supaya halaman pertama kali tampil sudah benar -->
+<script src="/api/boot"></script>
+<script>
+(() => {
+  const c = window.__CFG;
+  if (!c) return;
+  const root = document.documentElement;
+  if (c.style && c.style !== "classic") root.setAttribute("data-style", c.style);
+  if (c.theme === "light" || c.theme === "dark") root.setAttribute("data-theme", c.theme);
+})();
+</script>
 </head>
 <body>
 <audio id="bg-audio" preload="auto" playsinline></audio>
@@ -363,6 +374,10 @@ footer b{display:block;font:500 40px/1.3 Fraunces,Georgia,serif}
   window.addEventListener("beforeunload", pauseAudioOnLeave);
 
   async function init() {
+    if (window.__CFG) {
+      renderPage(window.__CFG);
+      return;
+    }
     setupMusic(musicConfig);
 
     try {

@@ -285,6 +285,15 @@ async function handler(req, res) {
   const parsedUrl = new URL(req.url || "/", "http://localhost");
   const pathname = parsedUrl.pathname;
 
+  if (req.method === "GET" && pathname === "/api/boot") {
+    const config = await readSiteConfig();
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "application/javascript; charset=utf-8");
+    res.setHeader("Cache-Control", "no-store");
+    res.end(`window.__CFG = ${JSON.stringify(config)};`);
+    return;
+  }
+
   if (req.method === "GET" && pathname === "/api/content") {
     const config = await readSiteConfig();
     return sendJson(res, 200, config);
