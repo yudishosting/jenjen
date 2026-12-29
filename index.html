@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-style="dusk" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -120,6 +120,27 @@ body:has(#gate:not(.open)){overflow:hidden}
 .harapan li{padding:22px 0;text-wrap:balance}
 .harapan li+li::before{content:"";display:block;width:36px;height:1px;background:var(--soft);margin:0 auto 22px;position:relative;top:-22px}
 .penutup{max-width:20em;margin:72px auto 0;text-align:center;color:var(--soft);font:italic 400 26px/1.45 "Cormorant Garamond",Georgia,serif;text-wrap:balance}
+#efek.bubble i{background:radial-gradient(circle at 32% 30%,#fff,rgba(242,155,181,.35) 45%,rgba(229,138,166,.55));border-radius:50%;opacity:0;animation:terbang linear infinite}
+#efek.kupu i{background:#e87f9f;opacity:0;animation:kupu linear infinite;-webkit-mask:var(--k) center/contain no-repeat;mask:var(--k) center/contain no-repeat;--k:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M12 9C10 3 4 0 1 2c-2 3 1 9 7 9-5 1-6 7-2 8 3 1 5-3 6-6 1 3 3 7 6 6 4-1 3-7-2-8 6 0 9-6 7-9-3-2-9 1-11 7z'/%3E%3C/svg%3E")}
+@keyframes kupu{10%{opacity:.75}25%{transform:translate(30px,-25vh) scaleX(.45)}50%{transform:translate(-25px,-55vh) scaleX(1)}75%{transform:translate(25px,-80vh) scaleX(.45);opacity:.6}to{transform:translate(-10px,-112vh)}}
+.utama{aspect-ratio:3/4;border-radius:22px}
+.foto{cursor:zoom-in}
+#zoom{margin:auto;border:0;background:transparent;max-width:94vw;max-height:90vh;overflow:hidden;cursor:zoom-out}
+#zoom img{display:block;max-width:94vw;max-height:85vh;border-radius:18px}
+#zoom::backdrop{background:rgba(60,20,36,.72);backdrop-filter:blur(8px)}
+:root .foto.utama{aspect-ratio:3/4;border-radius:18px}
+.lupa{max-width:30em;margin:88px auto}
+.lupa h2{font:400 28px/1.3 Fraunces,Georgia,serif;text-align:center;margin-bottom:36px}
+#open-list>div{max-width:17em;margin-top:30px}
+#open-list>div:nth-child(even){margin-left:auto;text-align:right}
+.lupa b{display:block;font:italic 500 27px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--soft)}
+.raung{margin:96px auto;max-width:520px;text-align:center;border-radius:18px;overflow:hidden;background:linear-gradient(#f9d9e2,#fbe9ee 70%)}
+.raung{color:#4d2a38}
+.raung .isi{padding:32px 24px 0}
+.raung h2{font:400 16px Figtree,system-ui,sans-serif;color:#8d5368}
+.raung b{display:block;font:italic 500 clamp(56px,16vw,84px)/1.1 "Cormorant Garamond",Georgia,serif}
+.raung p{max-width:22em;margin:6px auto 0}
+.raung svg{display:block;width:100%;height:auto}
 </style>
 <!-- Data & tema dimuat dulu, supaya halaman pertama kali tampil sudah benar -->
 <script src="/api/boot"></script>
@@ -136,6 +157,7 @@ body:has(#gate:not(.open)){overflow:hidden}
 <body>
 <audio id="bg-audio" preload="auto" playsinline></audio>
 <div id="efek" aria-hidden="true"></div>
+<dialog id="zoom" aria-label="Foto diperbesar"><img alt=""></dialog>
 <div id="gate">
   <h2>Selamat datang,<br><span id="gate-name">Jane</span></h2>
   <p>Ada sesuatu kecil buat kamu.</p>
@@ -166,6 +188,11 @@ body:has(#gate:not(.open)){overflow:hidden}
     <ol id="likes-list"></ol>
   </section>
 
+  <section class="lupa" id="open-when" hidden>
+    <h2>Walau lagi jauh</h2>
+    <div id="open-list"></div>
+  </section>
+
   <div class="galeri-wrap" id="gallery-wrap">
     <div class="dua" id="gallery-grid" aria-label="Galeri foto">
       <div class="foto"><span>Foto 2</span><img src="assets/foto2.jpg" alt="Jane" onerror="this.remove()"></div>
@@ -183,6 +210,20 @@ body:has(#gate:not(.open)){overflow:hidden}
   <section class="kenal" id="met" hidden>
     <p>Pertama kenal</p>
     <b id="met-date"></b>
+  </section>
+
+  <section class="raung" id="raung" hidden>
+    <div class="isi">
+      <h2>Wishlist kita berdua</h2>
+      <b id="raung-title"></b>
+      <p id="raung-text"></p>
+    </div>
+    <svg viewBox="0 0 400 170" aria-hidden="true">
+      <circle cx="318" cy="44" r="18" fill="#fff6e9"/>
+      <path d="M0 132L70 92l46 22 60-30 70 40 62-28 92 42v32H0z" fill="#eeb3c3"/>
+      <path d="M20 170L142 58l14 8 12-12 20 10 18-8 16 12 18-6 140 108z" fill="#c9788f"/>
+      <path d="M0 170v-24l78-20 92 30 84-24 146 26v12z" fill="#9d536b"/>
+    </svg>
   </section>
 
   <section class="harapan" id="wishes" hidden>
@@ -212,10 +253,9 @@ body:has(#gate:not(.open)){overflow:hidden}
   let musicConfig = {
     url: "assets/music.mp3",
     enabled: true,
-    loop: false
+    loop: true,
+    background: true
   };
-  let hasStarted = false;
-  let tryingPlay = false;
   const gate = document.getElementById("gate");
   document.getElementById("gate-btn").addEventListener("click", () => {
     gate.classList.add("open");
@@ -239,19 +279,19 @@ body:has(#gate:not(.open)){overflow:hidden}
 
   function setEffect(name) {
     const layer = document.getElementById("efek");
-    const count = { stars: 34, glow: 22, petals: 16, shooting: 4, love: 18 }[name] || 0;
+    const count = { glow: 22, petals: 18, love: 10, bubble: 18, kupu: 9 }[name] || 0;
     layer.className = count ? name : "";
     layer.replaceChildren();
     for (let i = 0; i < count; i++) {
       const el = document.createElement("i");
       const r = Math.random;
-      const size = name === "stars" ? 5 + r() * 9 : name === "petals" ? 8 + r() * 7 : name === "love" ? 9 + r() * 13 : 2 + r() * 4;
-      const time = name === "stars" ? 2.5 + r() * 3 : name === "shooting" ? 7 + r() * 6 : 9 + r() * 8;
-      el.style.left = `${name === "shooting" ? 35 + r() * 75 : r() * 100}%`;
-      el.style.top = name === "petals" ? "-24px" : name === "glow" || name === "love" ? "102%" : `${r() * (name === "shooting" ? 55 : 100)}%`;
-      if (name !== "shooting") el.style.width = el.style.height = `${size}px`;
+      const size = name === "kupu" ? 18 + r() * 14 : name === "bubble" ? 12 + r() * 22 : name === "petals" ? 9 + r() * 9 : name === "love" ? 9 + r() * 13 : 3 + r() * 4;
+      const time = 9 + r() * 8;
+      el.style.left = `${r() * 100}%`;
+      el.style.top = name === "petals" ? "-24px" : "102%";
+      el.style.width = el.style.height = `${size}px`;
       el.style.animationDuration = `${time}s`;
-      el.style.animationDelay = `${name === "shooting" ? i * 2.3 : -r() * time}s`;
+      el.style.animationDelay = `${-r() * time}s`;
       layer.appendChild(el);
     }
   }
@@ -303,6 +343,21 @@ body:has(#gate:not(.open)){overflow:hidden}
       li.textContent = text;
       return li;
     }));
+    const lupa = (cfg.openWhen || []).map((line) => {
+      const [judul, ...isi] = line.split("|");
+      const d = document.createElement("div");
+      const t = document.createElement("b");
+      const p = document.createElement("p");
+      t.textContent = judul.trim();
+      p.textContent = isi.join("|").trim();
+      d.append(t, p);
+      return d;
+    });
+    $("open-when").hidden = !lupa.length;
+    $("open-list").replaceChildren(...lupa);
+    $("raung").hidden = !cfg.wishlistTitle;
+    $("raung-title").textContent = cfg.wishlistTitle || "";
+    $("raung-text").textContent = cfg.wishlistText || "";
     requestAnimationFrame(updateGalleryState);
 
     document.title = cfg.title ? `Untuk ${cfg.title}` : "Untuk Jane";
@@ -342,8 +397,12 @@ body:has(#gate:not(.open)){overflow:hidden}
     setupMusic({
       url: cfg.musicUrl || "",
       enabled: cfg.musicEnabled !== false,
-      loop: Boolean(cfg.musicLoop)
+      loop: Boolean(cfg.musicLoop),
+      background: cfg.musicBackground !== false
     });
+    if ("mediaSession" in navigator && window.MediaMetadata) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: `Lagu untuk ${cfg.title || "Jane"}`, artist: cfg.signatureName || "" });
+    }
   }
 
   function removeInteractionListeners() {
@@ -378,6 +437,7 @@ body:has(#gate:not(.open)){overflow:hidden}
   }
 
   function pauseAudioOnLeave() {
+    if (musicConfig.background) return;
     if (!audio.paused) {
       audio.pause();
     }
@@ -496,6 +556,17 @@ body:has(#gate:not(.open)){overflow:hidden}
   });
 
   setupGalleryControls();
+
+  const zoom = document.getElementById("zoom");
+  let downX = 0;
+  window.addEventListener("pointerdown", (e) => { downX = e.clientX; });
+  document.querySelector("main").addEventListener("click", (e) => {
+    const img = e.target.closest(".foto")?.querySelector("img");
+    if (!img || Math.abs(e.clientX - downX) > 8) return;
+    zoom.querySelector("img").src = img.src;
+    zoom.showModal();
+  });
+  zoom.addEventListener("click", () => zoom.close());
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {

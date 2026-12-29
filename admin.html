@@ -138,6 +138,10 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
           <input type="checkbox" id="input-music-loop">
           <span>Ulangi lagu otomatis jika sudah habis</span>
         </label>
+        <label class="check-row">
+          <input type="checkbox" id="input-music-bg">
+          <span>Lagu tetap jalan di latar belakang (saat pindah tab atau aplikasi)</span>
+        </label>
       </div>
     </section>
 
@@ -159,11 +163,11 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
           <label for="input-effect" style="margin-top:14px">Efek Latar</label>
           <select id="input-effect">
             <option value="none">Tanpa efek</option>
-            <option value="stars">Bintang berkelip</option>
-            <option value="shooting">Bintang jatuh</option>
-            <option value="glow">Cahaya melayang</option>
+            <option value="love">Hati melayang</option>
             <option value="petals">Kelopak jatuh</option>
-            <option value="love">Hati melayang (love)</option>
+            <option value="glow">Cahaya melayang</option>
+            <option value="bubble">Gelembung pink</option>
+            <option value="kupu">Kupu-kupu pink</option>
           </select>
         </div>
 
@@ -188,6 +192,12 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
           <textarea id="input-wishes"></textarea>
           <label for="input-closing" style="margin-top:14px">Kalimat Penutup</label>
           <input id="input-closing" type="text">
+          <label for="input-wtitle" style="margin-top:14px">Judul wishlist (kosongkan untuk menyembunyikan)</label>
+          <input id="input-wtitle" type="text">
+          <label for="input-wtext" style="margin-top:14px">Kalimat wishlist</label>
+          <textarea id="input-wtext"></textarea>
+          <label for="input-open" style="margin-top:14px">Walau lagi jauh (satu per baris, format: judul | isi)</label>
+          <textarea id="input-open"></textarea>
           <label for="input-likes" style="margin-top:14px">Yang aku suka dari kamu (satu per baris, kosongkan untuk sembunyikan)</label>
           <textarea id="input-likes"></textarea>
         </div>
@@ -218,7 +228,7 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
   const MAX_VERCEL_UPLOAD_BYTES = 4.2 * 1024 * 1024;
 
   const STYLE_OPTIONS = [
-    { id: "classic", name: "1. Biru Tenang (Default)", desc: "Tata letak klasik, biru lembut & galeri geser 3:4", bg: "#e9edf5", ink: "#1d2742" },
+    { id: "classic", name: "1. Biru Tenang", desc: "Tata letak klasik, biru lembut & galeri geser 3:4", bg: "#e9edf5", ink: "#1d2742" },
     { id: "dusk", name: "2. Senja Lembut (Default)", desc: "Tata letak klasik, dusty rose lembut & galeri geser 3:4", bg: "#f4ebee", ink: "#341f27" },
     { id: "warm", name: "3. Kertas Hangat", desc: "Krem editorial natural, huruf miring & galeri geser 4:3", bg: "#f6f1e9", ink: "#2b211b" },
     { id: "sage", name: "4. Pagi Teduh", desc: "Hijau sage natural, foto persegi 1:1 & galeri geser 3 kotak", bg: "#e8efe9", ink: "#1c2b22" },
@@ -262,6 +272,10 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
     inputQuote: document.getElementById("input-quote"),
     inputWishes: document.getElementById("input-wishes"),
     inputClosing: document.getElementById("input-closing"),
+    inputWtitle: document.getElementById("input-wtitle"),
+    inputWtext: document.getElementById("input-wtext"),
+    inputOpen: document.getElementById("input-open"),
+    inputMusicBg: document.getElementById("input-music-bg"),
     inputLikes: document.getElementById("input-likes"),
     inputSigLabel: document.getElementById("input-sig-label"),
     inputSigName: document.getElementById("input-sig-name"),
@@ -371,6 +385,7 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
     }
     els.inputMusicEnabled.checked = state.draft.musicEnabled !== false;
     els.inputMusicLoop.checked = Boolean(state.draft.musicLoop);
+    els.inputMusicBg.checked = state.draft.musicBackground !== false;
   }
 
   function renderGallery() {
@@ -506,7 +521,11 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
       galleryPhotos: state.draft.galleryPhotos,
       musicUrl: state.draft.musicUrl,
       musicEnabled: els.inputMusicEnabled.checked,
-      musicLoop: els.inputMusicLoop.checked
+      musicLoop: els.inputMusicLoop.checked,
+      musicBackground: els.inputMusicBg.checked,
+      wishlistTitle: els.inputWtitle.value.trim(),
+      wishlistText: els.inputWtext.value.trim(),
+      openWhen: els.inputOpen.value.split("\n").map((v) => v.trim()).filter(Boolean)
     };
   }
 
@@ -552,6 +571,9 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
     els.inputQuote.value = state.draft.quote || "";
     els.inputWishes.value = (state.draft.wishes || []).join("\n");
     els.inputClosing.value = state.draft.closing || "";
+    els.inputWtitle.value = state.draft.wishlistTitle || "";
+    els.inputWtext.value = state.draft.wishlistText || "";
+    els.inputOpen.value = (state.draft.openWhen || []).join("\n");
     els.inputLikes.value = (state.draft.likes || []).join("\n");
     els.inputSigLabel.value = state.draft.signatureLabel || "";
     els.inputSigName.value = state.draft.signatureName || "";

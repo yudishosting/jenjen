@@ -31,18 +31,23 @@ const DEFAULT_CONFIG = {
     "Ketawamu yang bikin capekku hilang sebentar.",
     "Kamu tetap ada, juga di hari yang nggak enak."
   ],
-  effect: "none",
+  effect: "love",
+  photoCaption: "",
+  wishlistTitle: "Raung",
+  wishlistText: "Ketemu dulu, habis itu berangkat. Pelan-pelan juga nggak apa-apa, yang penting berdua.",
+  openWhen: ["Soal jarak. | Memang jauh, tapi kabar dari kamu tetap yang aku tunggu.", "Kalau lagi capek. | Istirahat dulu. Ceritanya nanti juga nggak apa-apa, aku dengerin.", "Soal ketemu. | Aku juga pengen. Semoga waktunya nggak lama lagi."],
   quote: "Di antara banyak hari biasa, kamu bagian yang paling aku tunggu.",
   startDate: "",
-  wishes: ["Lebih banyak ngobrol sampai lupa waktu.", "Pergi ke tempat yang belum pernah kita datangi.", "Tetap saling pilih, juga di hari yang berat."],
+  wishes: ["Bisa cepat ketemu, nggak cuma lewat layar.", "Tetap saling kabarin, walau lagi jauh."],
   closing: "Pelan-pelan aja. Yang penting bareng.",
-  style: "classic",
-  theme: "auto",
+  style: "dusk",
+  theme: "light",
   mainPhoto: "assets/foto1.jpg",
   galleryPhotos: ["assets/foto2.jpg", "assets/foto3.jpg"],
   musicUrl: "assets/music.mp3",
   musicEnabled: true,
-  musicLoop: false
+  musicLoop: true,
+  musicBackground: true
 };
 
 const IMAGE_MIME_EXT = {
@@ -73,10 +78,17 @@ function getStorageMode() {
 
 const VALID_STYLES = ["classic", "warm", "sage", "dusk", "midnight"];
 
-const VALID_EFFECTS = ["none", "stars", "glow", "petals", "shooting", "love"];
+const VALID_EFFECTS = ["none", "glow", "petals", "love", "bubble", "kupu"];
 
 function normalizeConfig(parsed) {
-  const safe = parsed && typeof parsed === "object" ? parsed : {};
+  const safe = parsed && typeof parsed === "object" ? { ...parsed } : {};
+  // Data dari versi lama: pakai default baru sekali saja
+  if (typeof safe.musicBackground !== "boolean") {
+    safe.style = "dusk";
+    safe.theme = "light";
+    safe.musicLoop = true;
+    if (!["glow", "petals", "love"].includes(safe.effect)) safe.effect = "love";
+  }
   return {
     title: typeof safe.title === "string" && safe.title.trim() ? safe.title.trim() : DEFAULT_CONFIG.title,
     subtitle: typeof safe.subtitle === "string" ? safe.subtitle.trim() : DEFAULT_CONFIG.subtitle,
@@ -91,7 +103,12 @@ function normalizeConfig(parsed) {
         ? safe.signatureName.trim()
         : DEFAULT_CONFIG.signatureName,
     likes: Array.isArray(safe.likes) ? safe.likes.map((v) => String(v).trim()).filter(Boolean) : DEFAULT_CONFIG.likes,
-    effect: VALID_EFFECTS.includes(safe.effect) ? safe.effect : "none",
+    effect: VALID_EFFECTS.includes(safe.effect) ? safe.effect : "love",
+    photoCaption: typeof safe.photoCaption === "string" ? safe.photoCaption.trim() : DEFAULT_CONFIG.photoCaption,
+    wishlistTitle: typeof safe.wishlistTitle === "string" ? safe.wishlistTitle.trim() : DEFAULT_CONFIG.wishlistTitle,
+    wishlistText: typeof safe.wishlistText === "string" ? safe.wishlistText.trim() : DEFAULT_CONFIG.wishlistText,
+    openWhen: Array.isArray(safe.openWhen) ? safe.openWhen.map((v) => String(v).trim()).filter(Boolean) : DEFAULT_CONFIG.openWhen,
+    musicBackground: typeof safe.musicBackground === "boolean" ? safe.musicBackground : DEFAULT_CONFIG.musicBackground,
     quote: typeof safe.quote === "string" ? safe.quote.trim() : DEFAULT_CONFIG.quote,
     startDate: typeof safe.startDate === "string" ? safe.startDate : "",
     wishes: Array.isArray(safe.wishes) ? safe.wishes.map((v) => String(v).trim()).filter(Boolean) : DEFAULT_CONFIG.wishes,
@@ -402,6 +419,11 @@ async function handler(req, res) {
         startDate: typeof body.startDate === "string" ? body.startDate.slice(0, 10) : current.startDate,
         wishes: Array.isArray(body.wishes) ? body.wishes.map((v) => String(v).trim().slice(0, 200)).filter(Boolean).slice(0, 12) : current.wishes,
         closing: typeof body.closing === "string" ? body.closing.trim().slice(0, 240) : current.closing,
+        photoCaption: typeof body.photoCaption === "string" ? body.photoCaption.trim().slice(0, 60) : current.photoCaption,
+        wishlistTitle: typeof body.wishlistTitle === "string" ? body.wishlistTitle.trim().slice(0, 40) : current.wishlistTitle,
+        wishlistText: typeof body.wishlistText === "string" ? body.wishlistText.trim().slice(0, 240) : current.wishlistText,
+        openWhen: Array.isArray(body.openWhen) ? body.openWhen.map((v) => String(v).trim().slice(0, 500)).filter(Boolean).slice(0, 12) : current.openWhen,
+        musicBackground: typeof body.musicBackground === "boolean" ? body.musicBackground : current.musicBackground,
         style: VALID_STYLES.includes(body.style) ? body.style : current.style,
         theme: ["auto", "light", "dark"].includes(body.theme) ? body.theme : current.theme,
         mainPhoto:

@@ -9,8 +9,8 @@
   ],
   "signatureLabel": "Dari aku,",
   "signatureName": "Benta",
-  "style": "sage",
-  "theme": "auto",
+  "style": "dusk",
+  "theme": "light",
   "mainPhoto": "assets/foto1.jpg",
   "galleryPhotos": [
     "assets/foto2.jpg",
@@ -19,5 +19,7 @@
   ],
   "musicUrl": "assets/music.mp3",
   "musicEnabled": true,
-  "musicLoop": false
+  "musicLoop": true,
+  "effect": "love",
+  "musicBackground": true
 }
