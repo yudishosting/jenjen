@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Untuk Jane</title>
-<meta name="description" content="Satu halaman personal untuk Jane dari Benta.">
-<meta property="og:title" content="Untuk Jane">
+<title>Buat kamu</title>
+<meta name="description" content="Ada sesuatu buat kamu.">
+<meta property="og:title" content="Buat kamu">
 <meta property="og:description" content="Satu halaman kecil untuk kamu.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -68,6 +68,60 @@ footer b{display:block;font:500 40px/1.3 Fraunces,Georgia,serif}
 :root[data-style="midnight"] .utama{aspect-ratio:4/5;border-radius:14px;max-width:500px;box-shadow:0 24px 60px rgba(0,0,0,.38)}
 :root[data-style="midnight"] .dua .foto{flex:0 0 76%;aspect-ratio:4/5;border-radius:12px;box-shadow:0 16px 38px rgba(0,0,0,.28)}
 @media (min-width:640px){:root[data-style="midnight"] .dua .foto{flex:0 0 min(46%,380px)}}
+.hari{text-align:center;color:var(--soft);margin-top:22px}
+.hari b{display:block;font:500 46px/1.2 Fraunces,Georgia,serif;color:var(--ink)}
+.suka{max-width:30em;margin:0 auto 56px}
+.suka h2{font:400 28px/1.3 Fraunces,Georgia,serif;margin-bottom:8px}
+.suka ol{list-style:none;counter-reset:n}
+.suka li{counter-increment:n;display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--frame)}
+.suka li::before{content:counter(n,decimal-leading-zero);color:var(--soft);font-family:Fraunces,Georgia,serif}
+.penutup{margin-top:64px;text-align:center;font:italic 400 24px/1.5 "Cormorant Garamond",Georgia,serif;color:var(--soft)}
+.muncul{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.muncul.tampil{opacity:1;transform:none}
+[hidden]{display:none!important}
+main{position:relative;z-index:1}
+h1{animation:naik 1.3s ease both}
+.sub{animation:naik 1.3s .25s ease both}
+.utama{animation:foto 1.8s .4s ease both}
+@keyframes naik{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes foto{from{opacity:0;transform:scale(.95);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+#efek{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#efek i{position:absolute;display:block;background:var(--soft)}
+#efek.stars i{clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:kelip ease-in-out infinite}
+#efek.glow i{border-radius:50%;box-shadow:0 0 14px 4px var(--soft);opacity:0;animation:terbang linear infinite}
+#efek.petals i{border-radius:100% 0 100% 0;background:#d9909f;opacity:0;animation:jatuh linear infinite}
+#efek.shooting i{width:110px;height:1.5px;background:linear-gradient(90deg,transparent,var(--ink));opacity:0;animation:meteor linear infinite}
+#efek.love i,.pop{background:#e0758f;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 22C5 16 0 12 0 6.5 0 2.8 2.9 0 6.3 0 8.7 0 10.8 1.4 12 3.4 13.2 1.4 15.3 0 17.7 0 21.1 0 24 2.8 24 6.5 24 12 19 16 12 22z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 22C5 16 0 12 0 6.5 0 2.8 2.9 0 6.3 0 8.7 0 10.8 1.4 12 3.4 13.2 1.4 15.3 0 17.7 0 21.1 0 24 2.8 24 6.5 24 12 19 16 12 22z'/%3E%3C/svg%3E") center/contain no-repeat}
+#efek.love i{opacity:0;animation:hati linear infinite}
+.pop{position:fixed;z-index:5;width:16px;height:16px;pointer-events:none;animation:pop 1s ease-out forwards}
+@keyframes hati{12%{opacity:.6}50%{transform:translate(-22px,-55vh) scale(1.1)}85%{opacity:.35}to{transform:translate(18px,-112vh) scale(.9)}}
+@keyframes pop{to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.3)}}
+@keyframes kelip{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:.7;transform:scale(1)}}
+@keyframes terbang{15%{opacity:.5}80%{opacity:.25}to{transform:translate(30px,-105vh)}}
+@keyframes jatuh{10%{opacity:.7}85%{opacity:.5}to{transform:translate(60px,110vh) rotate(540deg)}}
+@keyframes meteor{0%{opacity:0;transform:rotate(145deg) translateX(0)}4%{opacity:.7}18%,100%{opacity:0;transform:rotate(145deg) translateX(520px)}}
+@media (prefers-reduced-motion:reduce){h1,.sub,.utama{animation:none}#efek{display:none}}
+/* Tata letak */
+main{max-width:none;padding:0 22px 72px}
+.hero{max-width:920px;margin:auto;padding-top:48px}
+.hero-head{text-align:center}
+.hero h1{font-size:clamp(72px,20vw,150px);line-height:1}
+.sub{margin:10px auto 32px;max-width:30ch}
+#main-photo-frame{width:100%;max-width:440px;aspect-ratio:4/5;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.14)}
+#main-photo-frame img{object-position:50% 30%}
+.hari{margin-top:88px}
+.surat,.suka{max-width:30em;margin:112px auto 0}
+.surat p{font-size:clamp(20px,2.4vw,23px)}
+.surat p:first-child{font:italic 400 clamp(38px,9vw,56px)/1.15 "Cormorant Garamond",Georgia,serif;margin-bottom:.7em}
+.suka h2{font:italic 400 34px/1.2 "Cormorant Garamond",Georgia,serif;margin-bottom:12px}
+.suka li{padding:22px 0;border-top:1px solid var(--frame);border-bottom:0}
+.galeri-wrap{max-width:920px;margin:112px auto 0}
+.dua .foto{border-radius:4px!important;box-shadow:none!important}
+footer{text-align:center;margin-top:112px}
+footer b{font:italic 400 64px/1.2 "Cormorant Garamond",Georgia,serif}
+.penutup{max-width:22em;margin:56px auto 0}
+#efek{z-index:2;opacity:.7}
+@media (min-width:820px){.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;min-height:100vh;padding:48px 0}.hero-head{text-align:left}.sub{margin:18px 0 0}}
 </style>
 <!-- Data & tema dimuat dulu, supaya halaman pertama kali tampil sudah benar -->
 <script src="/api/boot"></script>
@@ -83,7 +137,9 @@ footer b{display:block;font:500 40px/1.3 Fraunces,Georgia,serif}
 </head>
 <body>
 <audio id="bg-audio" preload="auto" playsinline></audio>
+<div id="efek" aria-hidden="true"></div>
 <main>
+  <div class="hero">
   <div class="hero-head">
     <h1 id="page-title">Jane</h1>
     <p class="sub" id="page-subtitle">Aku nggak pandai ngomong panjang, jadi aku bikin satu halaman ini buat kamu.</p>
@@ -93,12 +149,20 @@ footer b{display:block;font:500 40px/1.3 Fraunces,Georgia,serif}
     <span>Foto utama Jane</span>
     <img id="main-photo-img" src="assets/foto1.jpg" alt="Jane" onerror="this.remove()">
   </div>
+  </div>
+
+  <p class="hari" id="days" hidden><b id="days-num"></b>hari bareng kamu</p>
 
   <section class="surat" id="letter-body">
     <p>Makasih sudah ada.</p>
     <p>Makasih buat obrolan yang kadang nggak penting tapi tetap aku tunggu, buat sabarmu waktu aku lagi nyebelin, dan buat hari biasa yang jadi terasa tenang karena ada kamu.</p>
     <p>Mungkin aku nggak selalu pintar nunjukin perasaan lewat kata-kata. Tapi di balik semua hal kecil yang kita lewatin bareng, aku benar-benar sayang sama kamu—bukan cuma pas lagi senang, tapi juga pas hari lagi berat dan kita tetap milih buat jalan bareng.</p>
     <p>Aku nggak janji selalu sempurna. Tapi aku mau terus jaga ini, terus belajar jadi lebih baik, dan aku senang usahanya buat kamu.</p>
+  </section>
+
+  <section class="suka" id="likes" hidden>
+    <h2>Yang aku suka dari kamu</h2>
+    <ol id="likes-list"></ol>
   </section>
 
   <div class="galeri-wrap" id="gallery-wrap">
@@ -116,6 +180,7 @@ footer b{display:block;font:500 40px/1.3 Fraunces,Georgia,serif}
   </div>
 
   <footer><span id="sig-label">Dari aku,</span><b id="sig-name">Benta</b></footer>
+  <p class="penutup" id="closing"></p>
 </main>
 
 <script>
@@ -157,6 +222,39 @@ footer b{display:block;font:500 40px/1.3 Fraunces,Georgia,serif}
     }
   }
 
+  function setEffect(name) {
+    const layer = document.getElementById("efek");
+    const count = { stars: 34, glow: 22, petals: 16, shooting: 4, love: 18 }[name] || 0;
+    layer.className = count ? name : "";
+    layer.replaceChildren();
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement("i");
+      const r = Math.random;
+      const size = name === "stars" ? 5 + r() * 9 : name === "petals" ? 8 + r() * 7 : name === "love" ? 9 + r() * 13 : 2 + r() * 4;
+      const time = name === "stars" ? 2.5 + r() * 3 : name === "shooting" ? 7 + r() * 6 : 9 + r() * 8;
+      el.style.left = `${name === "shooting" ? 35 + r() * 75 : r() * 100}%`;
+      el.style.top = name === "petals" ? "-24px" : name === "glow" || name === "love" ? "102%" : `${r() * (name === "shooting" ? 55 : 100)}%`;
+      if (name !== "shooting") el.style.width = el.style.height = `${size}px`;
+      el.style.animationDuration = `${time}s`;
+      el.style.animationDelay = `${name === "shooting" ? i * 2.3 : -r() * time}s`;
+      layer.appendChild(el);
+    }
+  }
+  window.setEffect = setEffect;
+
+  // Hati kecil muncul di tempat layar diketuk, hanya saat efek hati aktif
+  window.addEventListener("click", (e) => {
+    if (document.getElementById("efek").className !== "love") return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (let i = 0; i < 6; i++) {
+      const el = document.createElement("i");
+      el.className = "pop";
+      el.style.cssText = `left:${e.clientX - 8}px;top:${e.clientY - 8}px;--x:${Math.random() * 100 - 50}px;--y:${-30 - Math.random() * 70}px`;
+      el.addEventListener("animationend", () => el.remove());
+      document.body.appendChild(el);
+    }
+  });
+
   function createPhotoImg(src, altText) {
     const img = document.createElement("img");
     img.src = src;
@@ -167,9 +265,10 @@ footer b{display:block;font:500 40px/1.3 Fraunces,Georgia,serif}
 
   function renderPage(cfg) {
     applyTheme(cfg.theme, cfg.style);
+    setEffect(cfg.effect);
     requestAnimationFrame(updateGalleryState);
 
-    document.title = cfg.title ? `Untuk ${cfg.title}` : "Untuk Jane";
+    document.title = "Buat kamu";
     pageTitle.textContent = cfg.title || "Jane";
     pageSubtitle.textContent = cfg.subtitle || "";
 
@@ -199,6 +298,19 @@ footer b{display:block;font:500 40px/1.3 Fraunces,Georgia,serif}
       galleryGrid.appendChild(box);
     });
     setupGalleryControls();
+
+    const $ = (id) => document.getElementById(id);
+    const likes = cfg.likes || [];
+    $("likes").hidden = !likes.length;
+    $("likes-list").replaceChildren(...likes.map((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      return li;
+    }));
+    $("closing").textContent = cfg.closing || "";
+    const days = Math.floor((Date.now() - new Date(`${cfg.startDate}T00:00:00`)) / 864e5);
+    $("days").hidden = !(days > 0);
+    $("days-num").textContent = days > 0 ? days.toLocaleString("id-ID") : "";
 
     sigLabel.textContent = cfg.signatureLabel || "Dari aku,";
     sigName.textContent = cfg.signatureName || "Benta";
@@ -392,6 +504,20 @@ footer b{display:block;font:500 40px/1.3 Fraunces,Georgia,serif}
   }
 
   init();
+
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("tampil");
+        seen.unobserve(e.target);
+      });
+    });
+    document.querySelectorAll(".surat,.suka,.galeri-wrap,footer,.penutup").forEach((el) => {
+      el.classList.add("muncul");
+      seen.observe(el);
+    });
+  }
 })();
 </script>
 </body>

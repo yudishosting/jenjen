@@ -26,6 +26,14 @@ const DEFAULT_CONFIG = {
   ],
   signatureLabel: "Dari aku,",
   signatureName: "Benta",
+  likes: [
+    "Caramu dengerin ceritaku, yang receh sekalipun.",
+    "Ketawamu yang bikin capekku hilang sebentar.",
+    "Kamu tetap ada, juga di hari yang nggak enak."
+  ],
+  closing: "Pelan-pelan aja. Yang penting bareng.",
+  startDate: "",
+  effect: "none",
   style: "classic",
   theme: "auto",
   mainPhoto: "assets/foto1.jpg",
@@ -63,6 +71,8 @@ function getStorageMode() {
 
 const VALID_STYLES = ["classic", "warm", "sage", "dusk", "midnight"];
 
+const VALID_EFFECTS = ["none", "stars", "glow", "petals", "shooting", "love"];
+
 function normalizeConfig(parsed) {
   const safe = parsed && typeof parsed === "object" ? parsed : {};
   return {
@@ -78,6 +88,10 @@ function normalizeConfig(parsed) {
       typeof safe.signatureName === "string" && safe.signatureName.trim()
         ? safe.signatureName.trim()
         : DEFAULT_CONFIG.signatureName,
+    likes: Array.isArray(safe.likes) ? safe.likes.map((v) => String(v).trim()).filter(Boolean) : DEFAULT_CONFIG.likes,
+    closing: typeof safe.closing === "string" ? safe.closing.trim() : DEFAULT_CONFIG.closing,
+    startDate: typeof safe.startDate === "string" ? safe.startDate : "",
+    effect: VALID_EFFECTS.includes(safe.effect) ? safe.effect : "none",
     style: VALID_STYLES.includes(safe.style) ? safe.style : DEFAULT_CONFIG.style,
     theme: ["auto", "light", "dark"].includes(safe.theme) ? safe.theme : DEFAULT_CONFIG.theme,
     mainPhoto:
@@ -378,6 +392,10 @@ async function handler(req, res) {
           typeof body.signatureName === "string" && body.signatureName.trim()
             ? body.signatureName.trim().slice(0, 60)
             : current.signatureName,
+        likes: Array.isArray(body.likes) ? body.likes.map((v) => String(v).trim().slice(0, 200)).filter(Boolean).slice(0, 12) : current.likes,
+        closing: typeof body.closing === "string" ? body.closing.trim().slice(0, 240) : current.closing,
+        startDate: typeof body.startDate === "string" ? body.startDate.slice(0, 10) : current.startDate,
+        effect: VALID_EFFECTS.includes(body.effect) ? body.effect : current.effect,
         style: VALID_STYLES.includes(body.style) ? body.style : current.style,
         theme: ["auto", "light", "dark"].includes(body.theme) ? body.theme : current.theme,
         mainPhoto:
