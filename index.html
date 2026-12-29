@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Buat kamu</title>
-<meta name="description" content="Ada sesuatu buat kamu.">
-<meta property="og:title" content="Buat kamu">
+<title>Untuk Jane</title>
+<meta name="description" content="Satu halaman personal untuk Jane dari Benta.">
+<meta property="og:title" content="Untuk Jane">
 <meta property="og:description" content="Satu halaman kecil untuk kamu.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -68,23 +68,13 @@ footer b{display:block;font:500 40px/1.3 Fraunces,Georgia,serif}
 :root[data-style="midnight"] .utama{aspect-ratio:4/5;border-radius:14px;max-width:500px;box-shadow:0 24px 60px rgba(0,0,0,.38)}
 :root[data-style="midnight"] .dua .foto{flex:0 0 76%;aspect-ratio:4/5;border-radius:12px;box-shadow:0 16px 38px rgba(0,0,0,.28)}
 @media (min-width:640px){:root[data-style="midnight"] .dua .foto{flex:0 0 min(46%,380px)}}
-.hari{text-align:center;color:var(--soft);margin-top:22px}
-.hari b{display:block;font:500 46px/1.2 Fraunces,Georgia,serif;color:var(--ink)}
 .suka{max-width:30em;margin:0 auto 56px}
 .suka h2{font:400 28px/1.3 Fraunces,Georgia,serif;margin-bottom:8px}
 .suka ol{list-style:none;counter-reset:n}
 .suka li{counter-increment:n;display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--frame)}
 .suka li::before{content:counter(n,decimal-leading-zero);color:var(--soft);font-family:Fraunces,Georgia,serif}
-.penutup{margin-top:64px;text-align:center;font:italic 400 24px/1.5 "Cormorant Garamond",Georgia,serif;color:var(--soft)}
-.muncul{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
-.muncul.tampil{opacity:1;transform:none}
 [hidden]{display:none!important}
 main{position:relative;z-index:1}
-h1{animation:naik 1.3s ease both}
-.sub{animation:naik 1.3s .25s ease both}
-.utama{animation:foto 1.8s .4s ease both}
-@keyframes naik{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-@keyframes foto{from{opacity:0;transform:scale(.95);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
 #efek{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 #efek i{position:absolute;display:block;background:var(--soft)}
 #efek.stars i{clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:kelip ease-in-out infinite}
@@ -100,28 +90,26 @@ h1{animation:naik 1.3s ease both}
 @keyframes terbang{15%{opacity:.5}80%{opacity:.25}to{transform:translate(30px,-105vh)}}
 @keyframes jatuh{10%{opacity:.7}85%{opacity:.5}to{transform:translate(60px,110vh) rotate(540deg)}}
 @keyframes meteor{0%{opacity:0;transform:rotate(145deg) translateX(0)}4%{opacity:.7}18%,100%{opacity:0;transform:rotate(145deg) translateX(520px)}}
-@media (prefers-reduced-motion:reduce){h1,.sub,.utama{animation:none}#efek{display:none}}
-/* Tata letak */
-main{max-width:none;padding:0 22px 72px}
-.hero{max-width:920px;margin:auto;padding-top:48px}
-.hero-head{text-align:center}
-.hero h1{font-size:clamp(72px,20vw,150px);line-height:1}
-.sub{margin:10px auto 32px;max-width:30ch}
-#main-photo-frame{width:100%;max-width:440px;aspect-ratio:4/5;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.14)}
-#main-photo-frame img{object-position:50% 30%}
-.hari{margin-top:88px}
-.surat,.suka{max-width:30em;margin:112px auto 0}
-.surat p{font-size:clamp(20px,2.4vw,23px)}
-.surat p:first-child{font:italic 400 clamp(38px,9vw,56px)/1.15 "Cormorant Garamond",Georgia,serif;margin-bottom:.7em}
-.suka h2{font:italic 400 34px/1.2 "Cormorant Garamond",Georgia,serif;margin-bottom:12px}
-.suka li{padding:22px 0;border-top:1px solid var(--frame);border-bottom:0}
-.galeri-wrap{max-width:920px;margin:112px auto 0}
-.dua .foto{border-radius:4px!important;box-shadow:none!important}
-footer{text-align:center;margin-top:112px}
-footer b{font:italic 400 64px/1.2 "Cormorant Garamond",Georgia,serif}
-.penutup{max-width:22em;margin:56px auto 0}
-#efek{z-index:2;opacity:.7}
-@media (min-width:820px){.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;min-height:100vh;padding:48px 0}.hero-head{text-align:left}.sub{margin:18px 0 0}}
+@media (prefers-reduced-motion:reduce){#efek{display:none}}
+/* Sentuhan akhir */
+.sub{text-wrap:balance}
+.surat p,.suka li{text-wrap:pretty}
+.utama{box-shadow:0 18px 44px rgba(20,28,45,.14)}
+.surat,.suka{margin-top:64px;margin-bottom:64px}
+.suka li:last-child{border-bottom:0}
+.galeri-btn{width:40px;height:40px}
+.galeri-btn:focus-visible,.galeri-dot:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+footer{margin-top:64px;padding-top:28px;border-top:1px solid var(--frame)}
+main{animation:hadir 1s ease both}
+@keyframes hadir{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){main{animation:none}}
+#gate{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;transition:opacity .9s ease,visibility .9s}
+#gate h2{font:italic 400 clamp(44px,12vw,72px)/1.1 "Cormorant Garamond",Georgia,serif}
+#gate p{color:var(--soft)}
+#gate button{margin-top:18px;font:500 15px Figtree,system-ui,sans-serif;letter-spacing:.08em;color:var(--ink);background:transparent;border:1px solid var(--soft);border-radius:999px;padding:12px 44px;cursor:pointer;transition:background .25s,color .25s}
+#gate button:hover,#gate button:focus-visible{background:var(--ink);color:var(--bg)}
+#gate.open{opacity:0;visibility:hidden}
+body:has(#gate:not(.open)){overflow:hidden}
 </style>
 <!-- Data & tema dimuat dulu, supaya halaman pertama kali tampil sudah benar -->
 <script src="/api/boot"></script>
@@ -138,8 +126,12 @@ footer b{font:italic 400 64px/1.2 "Cormorant Garamond",Georgia,serif}
 <body>
 <audio id="bg-audio" preload="auto" playsinline></audio>
 <div id="efek" aria-hidden="true"></div>
+<div id="gate">
+  <h2>Selamat datang,<br><span id="gate-name">Jane</span></h2>
+  <p>Ada sesuatu kecil buat kamu.</p>
+  <button type="button" id="gate-btn">Masuk</button>
+</div>
 <main>
-  <div class="hero">
   <div class="hero-head">
     <h1 id="page-title">Jane</h1>
     <p class="sub" id="page-subtitle">Aku nggak pandai ngomong panjang, jadi aku bikin satu halaman ini buat kamu.</p>
@@ -149,9 +141,6 @@ footer b{font:italic 400 64px/1.2 "Cormorant Garamond",Georgia,serif}
     <span>Foto utama Jane</span>
     <img id="main-photo-img" src="assets/foto1.jpg" alt="Jane" onerror="this.remove()">
   </div>
-  </div>
-
-  <p class="hari" id="days" hidden><b id="days-num"></b>hari bareng kamu</p>
 
   <section class="surat" id="letter-body">
     <p>Makasih sudah ada.</p>
@@ -180,7 +169,6 @@ footer b{font:italic 400 64px/1.2 "Cormorant Garamond",Georgia,serif}
   </div>
 
   <footer><span id="sig-label">Dari aku,</span><b id="sig-name">Benta</b></footer>
-  <p class="penutup" id="closing"></p>
 </main>
 
 <script>
@@ -205,8 +193,12 @@ footer b{font:italic 400 64px/1.2 "Cormorant Garamond",Georgia,serif}
   };
   let hasStarted = false;
   let tryingPlay = false;
-
-  const INTERACTION_EVENTS = ["pointerdown", "touchstart", "click", "keydown", "scroll", "wheel"];
+  const gate = document.getElementById("gate");
+  document.getElementById("gate-btn").addEventListener("click", () => {
+    gate.classList.add("open");
+    tryStartAudio();
+  });
+  const INTERACTION_EVENTS = ["pointerdown", "pointerup", "touchstart", "touchend", "click", "keydown", "scroll", "wheel"];
 
   function applyTheme(theme, style) {
     if (style && style !== "classic") {
@@ -266,9 +258,17 @@ footer b{font:italic 400 64px/1.2 "Cormorant Garamond",Georgia,serif}
   function renderPage(cfg) {
     applyTheme(cfg.theme, cfg.style);
     setEffect(cfg.effect);
+    document.getElementById("gate-name").textContent = cfg.title || "Jane";
+    const likes = cfg.likes || [];
+    document.getElementById("likes").hidden = !likes.length;
+    document.getElementById("likes-list").replaceChildren(...likes.map((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      return li;
+    }));
     requestAnimationFrame(updateGalleryState);
 
-    document.title = "Buat kamu";
+    document.title = cfg.title ? `Untuk ${cfg.title}` : "Untuk Jane";
     pageTitle.textContent = cfg.title || "Jane";
     pageSubtitle.textContent = cfg.subtitle || "";
 
@@ -299,19 +299,6 @@ footer b{font:italic 400 64px/1.2 "Cormorant Garamond",Georgia,serif}
     });
     setupGalleryControls();
 
-    const $ = (id) => document.getElementById(id);
-    const likes = cfg.likes || [];
-    $("likes").hidden = !likes.length;
-    $("likes-list").replaceChildren(...likes.map((text) => {
-      const li = document.createElement("li");
-      li.textContent = text;
-      return li;
-    }));
-    $("closing").textContent = cfg.closing || "";
-    const days = Math.floor((Date.now() - new Date(`${cfg.startDate}T00:00:00`)) / 864e5);
-    $("days").hidden = !(days > 0);
-    $("days-num").textContent = days > 0 ? days.toLocaleString("id-ID") : "";
-
     sigLabel.textContent = cfg.signatureLabel || "Dari aku,";
     sigName.textContent = cfg.signatureName || "Benta";
 
@@ -329,7 +316,7 @@ footer b{font:italic 400 64px/1.2 "Cormorant Garamond",Georgia,serif}
   }
 
   async function tryStartAudio() {
-    if (!musicConfig.enabled || !musicConfig.url || document.hidden || tryingPlay) return;
+    if (!gate.classList.contains("open") || !musicConfig.enabled || !musicConfig.url || document.hidden || tryingPlay) return;
     if (hasStarted && !audio.paused) return;
 
     tryingPlay = true;
@@ -344,7 +331,8 @@ footer b{font:italic 400 64px/1.2 "Cormorant Garamond",Georgia,serif}
     }
   }
 
-  function handleFirstInteraction() {
+  function handleFirstInteraction(e) {
+    if (!gate.classList.contains("open")) return;
     if (hasStarted) {
       removeInteractionListeners();
       return;
@@ -504,20 +492,6 @@ footer b{font:italic 400 64px/1.2 "Cormorant Garamond",Georgia,serif}
   }
 
   init();
-
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const seen = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add("tampil");
-        seen.unobserve(e.target);
-      });
-    });
-    document.querySelectorAll(".surat,.suka,.galeri-wrap,footer,.penutup").forEach((el) => {
-      el.classList.add("muncul");
-      seen.observe(el);
-    });
-  }
 })();
 </script>
 </body>

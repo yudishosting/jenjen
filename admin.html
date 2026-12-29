@@ -182,10 +182,6 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
           <textarea id="input-paragraphs" required></textarea>
           <label for="input-likes" style="margin-top:14px">Yang aku suka dari kamu (satu per baris, kosongkan untuk sembunyikan)</label>
           <textarea id="input-likes"></textarea>
-          <label for="input-closing" style="margin-top:14px">Kalimat Penutup</label>
-          <input id="input-closing" type="text">
-          <label for="input-start" style="margin-top:14px">Tanggal Jadian (opsional)</label>
-          <input id="input-start" type="date">
         </div>
 
         <div class="field">
@@ -255,8 +251,6 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
     inputParagraphs: document.getElementById("input-paragraphs"),
     inputEffect: document.getElementById("input-effect"),
     inputLikes: document.getElementById("input-likes"),
-    inputClosing: document.getElementById("input-closing"),
-    inputStart: document.getElementById("input-start"),
     inputSigLabel: document.getElementById("input-sig-label"),
     inputSigName: document.getElementById("input-sig-name"),
     saveBtn: document.getElementById("save-btn"),
@@ -487,8 +481,6 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
       subtitle: els.inputSubtitle.value.trim(),
       paragraphs: paragraphs.length > 0 ? paragraphs : state.draft.paragraphs,
       likes: els.inputLikes.value.split("\n").map((v) => v.trim()).filter(Boolean),
-      closing: els.inputClosing.value.trim(),
-      startDate: els.inputStart.value,
       signatureLabel: els.inputSigLabel.value.trim(),
       signatureName: els.inputSigName.value.trim(),
       style: state.draft.style || "classic",
@@ -541,8 +533,6 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
     els.inputSubtitle.value = state.draft.subtitle || "";
     els.inputParagraphs.value = (state.draft.paragraphs || []).join("\n\n");
     els.inputLikes.value = (state.draft.likes || []).join("\n");
-    els.inputClosing.value = state.draft.closing || "";
-    els.inputStart.value = state.draft.startDate || "";
     els.inputSigLabel.value = state.draft.signatureLabel || "";
     els.inputSigName.value = state.draft.signatureName || "";
 
