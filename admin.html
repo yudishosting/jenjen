@@ -180,8 +180,14 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
         <div class="field">
           <label for="input-paragraphs">Isi Surat (pisahkan paragraf dengan baris kosong)</label>
           <textarea id="input-paragraphs" required></textarea>
-          <label for="input-moments" style="margin-top:14px">Cerita Kita (satu per baris: tanggal | cerita)</label>
-          <textarea id="input-moments" placeholder="12 Januari 2026 | Pertama kali kenal"></textarea>
+          <label for="input-start" style="margin-top:14px">Tanggal Kenal</label>
+          <input id="input-start" type="date">
+          <label for="input-quote" style="margin-top:14px">Kalimat Besar di Tengah</label>
+          <input id="input-quote" type="text">
+          <label for="input-wishes" style="margin-top:14px">Harapan Aku (satu per baris)</label>
+          <textarea id="input-wishes"></textarea>
+          <label for="input-closing" style="margin-top:14px">Kalimat Penutup</label>
+          <input id="input-closing" type="text">
           <label for="input-likes" style="margin-top:14px">Yang aku suka dari kamu (satu per baris, kosongkan untuk sembunyikan)</label>
           <textarea id="input-likes"></textarea>
         </div>
@@ -252,7 +258,10 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
     inputSubtitle: document.getElementById("input-subtitle"),
     inputParagraphs: document.getElementById("input-paragraphs"),
     inputEffect: document.getElementById("input-effect"),
-    inputMoments: document.getElementById("input-moments"),
+    inputStart: document.getElementById("input-start"),
+    inputQuote: document.getElementById("input-quote"),
+    inputWishes: document.getElementById("input-wishes"),
+    inputClosing: document.getElementById("input-closing"),
     inputLikes: document.getElementById("input-likes"),
     inputSigLabel: document.getElementById("input-sig-label"),
     inputSigName: document.getElementById("input-sig-name"),
@@ -483,7 +492,10 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
       title: els.inputTitle.value.trim(),
       subtitle: els.inputSubtitle.value.trim(),
       paragraphs: paragraphs.length > 0 ? paragraphs : state.draft.paragraphs,
-      moments: els.inputMoments.value.split("\n").map((v) => v.trim()).filter(Boolean),
+      startDate: els.inputStart.value,
+      quote: els.inputQuote.value.trim(),
+      wishes: els.inputWishes.value.split("\n").map((v) => v.trim()).filter(Boolean),
+      closing: els.inputClosing.value.trim(),
       likes: els.inputLikes.value.split("\n").map((v) => v.trim()).filter(Boolean),
       signatureLabel: els.inputSigLabel.value.trim(),
       signatureName: els.inputSigName.value.trim(),
@@ -536,7 +548,10 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
     els.inputTitle.value = state.draft.title || "";
     els.inputSubtitle.value = state.draft.subtitle || "";
     els.inputParagraphs.value = (state.draft.paragraphs || []).join("\n\n");
-    els.inputMoments.value = (state.draft.moments || []).join("\n");
+    els.inputStart.value = state.draft.startDate || "";
+    els.inputQuote.value = state.draft.quote || "";
+    els.inputWishes.value = (state.draft.wishes || []).join("\n");
+    els.inputClosing.value = state.draft.closing || "";
     els.inputLikes.value = (state.draft.likes || []).join("\n");
     els.inputSigLabel.value = state.draft.signatureLabel || "";
     els.inputSigName.value = state.draft.signatureName || "";

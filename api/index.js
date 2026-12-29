@@ -32,6 +32,10 @@ const DEFAULT_CONFIG = {
     "Kamu tetap ada, juga di hari yang nggak enak."
   ],
   effect: "none",
+  quote: "Di antara banyak hari biasa, kamu bagian yang paling aku tunggu.",
+  startDate: "",
+  wishes: ["Lebih banyak ngobrol sampai lupa waktu.", "Pergi ke tempat yang belum pernah kita datangi.", "Tetap saling pilih, juga di hari yang berat."],
+  closing: "Pelan-pelan aja. Yang penting bareng.",
   style: "classic",
   theme: "auto",
   mainPhoto: "assets/foto1.jpg",
@@ -88,6 +92,10 @@ function normalizeConfig(parsed) {
         : DEFAULT_CONFIG.signatureName,
     likes: Array.isArray(safe.likes) ? safe.likes.map((v) => String(v).trim()).filter(Boolean) : DEFAULT_CONFIG.likes,
     effect: VALID_EFFECTS.includes(safe.effect) ? safe.effect : "none",
+    quote: typeof safe.quote === "string" ? safe.quote.trim() : DEFAULT_CONFIG.quote,
+    startDate: typeof safe.startDate === "string" ? safe.startDate : "",
+    wishes: Array.isArray(safe.wishes) ? safe.wishes.map((v) => String(v).trim()).filter(Boolean) : DEFAULT_CONFIG.wishes,
+    closing: typeof safe.closing === "string" ? safe.closing.trim() : DEFAULT_CONFIG.closing,
     style: VALID_STYLES.includes(safe.style) ? safe.style : DEFAULT_CONFIG.style,
     theme: ["auto", "light", "dark"].includes(safe.theme) ? safe.theme : DEFAULT_CONFIG.theme,
     mainPhoto:
@@ -390,6 +398,10 @@ async function handler(req, res) {
             : current.signatureName,
         likes: Array.isArray(body.likes) ? body.likes.map((v) => String(v).trim().slice(0, 200)).filter(Boolean).slice(0, 12) : current.likes,
         effect: VALID_EFFECTS.includes(body.effect) ? body.effect : current.effect,
+        quote: typeof body.quote === "string" ? body.quote.trim().slice(0, 240) : current.quote,
+        startDate: typeof body.startDate === "string" ? body.startDate.slice(0, 10) : current.startDate,
+        wishes: Array.isArray(body.wishes) ? body.wishes.map((v) => String(v).trim().slice(0, 200)).filter(Boolean).slice(0, 12) : current.wishes,
+        closing: typeof body.closing === "string" ? body.closing.trim().slice(0, 240) : current.closing,
         style: VALID_STYLES.includes(body.style) ? body.style : current.style,
         theme: ["auto", "light", "dark"].includes(body.theme) ? body.theme : current.theme,
         mainPhoto:
